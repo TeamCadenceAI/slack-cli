@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-08
+
 ### Added
 
 - **Direct messages by user**: send directly to `@username` or a user ID by
@@ -54,12 +56,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Quality gates**: CI now runs the Aislop quality gate (pinned to 0.16.1) and
+  a real coverage gate, backed by new tests for auth, OAuth, keyring storage,
+  credential extraction, edge API, users, reminders, and status/reactions.
 - **OAuth documentation**: clarify that `auth add` reaches the configured Slack
   app OAuth flow by default, document browser/manual routes, callback setup,
   credential errors, token storage, and explicit scope replacement.
 
 ### Fixed
 
+- **File upload path validation**: upload paths are validated before the file
+  is opened.
 - **Edge API HTTP status handling**: `EdgeClient` decoded the response body
   before checking the HTTP status, so a gateway/proxy error carrying a
   plausible `ok: true` payload could be accepted as success. Non-2xx responses
@@ -289,7 +296,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI/CD workflows for testing and releases
 - No external config files required
 
-[Unreleased]: https://github.com/TeamCadenceAI/slack-cli/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/TeamCadenceAI/slack-cli/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/TeamCadenceAI/slack-cli/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/TeamCadenceAI/slack-cli/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/TeamCadenceAI/slack-cli/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/TeamCadenceAI/slack-cli/compare/v0.1.1...v0.1.2
