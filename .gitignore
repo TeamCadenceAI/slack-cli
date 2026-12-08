@@ -8,3 +8,7 @@ run-ralph-loop.sh
 /.aislop/*
 !/.aislop/config.yml
 !/.aislop/rules.yml
+
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
